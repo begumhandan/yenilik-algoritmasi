@@ -11,3 +11,6 @@
 .bundle/
 vendor/bundle/
 .DS_Store
+
+# Claude masaüstü uygulamasının çıktı klasörü
+Claude outputs/
