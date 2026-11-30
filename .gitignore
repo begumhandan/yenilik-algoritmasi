@@ -1,0 +1,13 @@
+# Gizli anahtarlar asla repoya girmez
+.env
+.env.*
+!.env.example
+*.key
+*.pem
+
+# Ruby / araçlar
+/coverage/
+/tmp/
+.bundle/
+vendor/bundle/
+.DS_Store
