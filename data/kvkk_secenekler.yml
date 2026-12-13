@@ -1,0 +1,23 @@
+# Jev / Gemini Decision karar noktası: her müşteri alanı için tek bir kapalı seçenekli soru.
+# Modele alanın DEĞERLERİ gönderilmez; yalnızca alan adı, biçimi ve kullanım amacı gider.
+amac: >-
+  E-ticaret sitesi, müşterilere bir sonraki alışverişleri için kategori önerisi
+  (kişiselleştirme) yapacak. KVKK m.4 gereği veri, amaçla bağlantılı, sınırlı ve
+  ölçülü işlenmeli (veri minimizasyonu).
+soru: >-
+  Bu müşteri alanı, kategori önerisi amacı için nasıl işlenmeli? Öneri için
+  gerçekten gerekli mi, kişiyi tanımlamadan genelleştirilerek mi kullanılmalı,
+  yoksa hiç işlenmemeli mi?
+secenekler:
+  - anahtar: gerekli
+    ad: Gerekli
+    aciklama: Öneri için doğrudan gerekli ve tek başına kişiyi tanımlamıyor; olduğu gibi tutulur.
+  - anahtar: maskele
+    ad: Maskele
+    aciklama: Öneri için faydalı bilgi taşıyor ama kişiyi tanımlayabilir; genelleştirilir veya takma adla değiştirilir.
+  - anahtar: sil
+    ad: Sil
+    aciklama: Öneri amacı için gereksiz; hiç işlenmez (veri minimizasyonu).
+  - anahtar: hicbiri
+    ad: Hiçbiri
+    aciklama: Yukarıdaki seçeneklerin hiçbiri bu alan için uygun değil veya karar verilemez.

@@ -1,0 +1,24 @@
+# TRIZ #24 Aracı: ham CRM verisi ile öneri motoru arasındaki maskeleme katmanının ayarları.
+# "maskele" kararı verilen alana hangi dönüşümün uygulanacağı burada durur.
+stratejiler:
+  musteri_no: takma_ad          # HMAC-SHA256 ile takma ad (anahtar ENV'den)
+  ad_soyad: takma_ad
+  tc_kimlik_no: takma_ad
+  e_posta: takma_ad
+  telefon: takma_ad
+  dogum_tarihi: yas_araligi     # TRIZ #2 Çıkarma: tarihten yalnızca 10 yıllık yaş aralığı çıkarılır
+  cinsiyet: gizle
+  posta_kodu: onek_2            # 55200 -> 55xxx (il düzeyi)
+  ilce: ust_birim_il            # ilçe -> il
+  il: ham_kalir                 # il zaten yeterince kaba
+  satin_alma_gecmisi: kume      # sıra ve tekrar sayısı atılır, kategori kümesi kalır
+  toplam_harcama_tl: aralik_1000
+
+# Kişisel veri sayılan alanlar (KVKK m.3). Ölçümde "ham kişisel alan sayısı" bunlardan sayılır.
+kisisel_alanlar: [ad_soyad, tc_kimlik_no, e_posta, telefon, dogum_tarihi, cinsiyet, posta_kodu, ilce, il]
+
+# Saldırganın elindeki sızmış listede bulunan alanlar (yeniden tanınabilirlik testi).
+saldirgan_bilgisi: [ad_soyad, tc_kimlik_no, e_posta, telefon, dogum_tarihi, cinsiyet, posta_kodu, ilce, il]
+
+# Koşulda ayırma: yalnızca bu sayıdan az kişilik gruplardaki satırların yarı tanımlayıcıları gizlenir.
+k_esigi: 5

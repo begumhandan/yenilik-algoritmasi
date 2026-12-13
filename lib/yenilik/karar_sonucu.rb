@@ -13,6 +13,9 @@ module Yenilik
     # altında olasılık vermesi, seçenekler arasında gerçek bir kararsızlık demektir.
     GUVEN_ESIGI = 0.35
 
+    # "Hiçbiri / diğer" anlamına gelen seçenek anahtarları.
+    HICBIRI = %i[diger hicbiri].freeze
+
     def self.yanitsiz(saglayici:, mesaj:, sure_ms: nil)
       new(durum: :yanitsiz, secim: nil, olasiliklar: {}, guven: nil,
           sure_ms:, saglayici:, mesaj:)
@@ -20,13 +23,13 @@ module Yenilik
 
     # Ham olasılıklardan durumu (tamam/belirsiz) hesaplayarak sonuç üretir.
     def self.olustur(secim:, olasiliklar:, guven:, sure_ms:, saglayici:)
-      durum = if secim == :diger then :belirsiz
+      durum = if HICBIRI.include?(secim) then :belirsiz
               elsif guven.to_f < GUVEN_ESIGI then :dusuk_guven
               else :tamam
               end
       mesaj =
         case durum
-        when :belirsiz then "Model seçeneklerin hiçbirini uygun bulmadı (diğer)."
+        when :belirsiz then "Model seçeneklerin hiçbirini uygun bulmadı (Hiçbiri)."
         when :dusuk_guven then "Modelin güveni düşük (%#{(guven.to_f * 100).round})."
         end
       new(durum:, secim:, olasiliklar:, guven:, sure_ms:, saglayici:, mesaj:)

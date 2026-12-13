@@ -1,0 +1,25 @@
+# Sentetik müşteri evreni. Gerçek kişi verisi KULLANILMAZ (KVKK).
+kategoriler:
+  - { anahtar: elektronik,   ad: Elektronik,       yas_merkezi: 30, cinsiyet_egilimi:  0.6 }
+  - { anahtar: moda,         ad: Moda,             yas_merkezi: 26, cinsiyet_egilimi: -0.6 }
+  - { anahtar: kozmetik,     ad: Kozmetik,         yas_merkezi: 32, cinsiyet_egilimi: -0.9 }
+  - { anahtar: ev_yasam,     ad: Ev & Yaşam,       yas_merkezi: 45, cinsiyet_egilimi: -0.2 }
+  - { anahtar: spor,         ad: Spor & Outdoor,   yas_merkezi: 28, cinsiyet_egilimi:  0.4 }
+  - { anahtar: kitap,        ad: Kitap,            yas_merkezi: 40, cinsiyet_egilimi: -0.1 }
+  - { anahtar: anne_bebek,   ad: Anne & Bebek,     yas_merkezi: 33, cinsiyet_egilimi: -0.5 }
+  - { anahtar: supermarket,  ad: Süpermarket,      yas_merkezi: 50, cinsiyet_egilimi:  0.0 }
+  - { anahtar: evcil_hayvan, ad: Evcil Hayvan,     yas_merkezi: 38, cinsiyet_egilimi:  0.0 }
+  - { anahtar: oto,          ad: Oto Aksesuar,     yas_merkezi: 42, cinsiyet_egilimi:  0.8 }
+  - { anahtar: oyun,         ad: Oyun & Konsol,    yas_merkezi: 22, cinsiyet_egilimi:  0.7 }
+  - { anahtar: saglik,       ad: Sağlık & Medikal, yas_merkezi: 62, cinsiyet_egilimi:  0.0 }
+iller:
+  - { ad: İstanbul, plaka: 34, ilceler: [Kadıköy, Üsküdar, Beşiktaş, Bakırköy, Esenyurt] }
+  - { ad: Ankara,   plaka: "06", ilceler: [Çankaya, Keçiören, Yenimahalle, Mamak, Etimesgut] }
+  - { ad: İzmir,    plaka: 35, ilceler: [Konak, Karşıyaka, Bornova, Buca, Çiğli] }
+  - { ad: Bursa,    plaka: 16, ilceler: [Osmangazi, Nilüfer, Yıldırım, İnegöl, Mudanya] }
+  - { ad: Antalya,  plaka: "07", ilceler: [Muratpaşa, Kepez, Konyaaltı, Alanya, Manavgat] }
+  - { ad: Samsun,   plaka: 55, ilceler: [Atakum, İlkadım, Canik, Bafra, Çarşamba] }
+  - { ad: Kütahya,  plaka: 43, ilceler: [Merkez, Tavşanlı, Simav, Gediz, Emet] }
+  - { ad: Trabzon,  plaka: 61, ilceler: [Ortahisar, Akçaabat, Yomra, Of, Araklı] }
+adlar: [Ayşe, Fatma, Zeynep, Elif, Merve, Büşra, Esra, Selin, Deniz, Ece, Mehmet, Mustafa, Ahmet, Ali, Emre, Burak, Can, Murat, Hasan, Kerem, Cem, Ozan, Derya, Gizem, Tolga]
+soyadlar: [Yılmaz, Kaya, Demir, Şahin, Çelik, Yıldız, Yıldırım, Öztürk, Aydın, Özdemir, Arslan, Doğan, Kılıç, Aslan, Çetin, Kara, Koç, Kurt, Özkan, Şimşek, Polat, Korkmaz, Erdem, Aksoy, Tekin]

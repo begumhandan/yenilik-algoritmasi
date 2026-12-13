@@ -5,7 +5,12 @@ için projenin kurallarıdır. `CLAUDE.md` bu dosyaya sembolik bağdır.
 
 ## Proje
 
-`ruby yenilik.rb` — Yazılım Mühendisliği için Yenilik Algoritması.
+Bu repoda iki uygulama var:
+
+- **`ruby kvkk.rb` (güncel ödev, Vaka 21):** Kişiselleştirme ↔ KVKK. Karar modeli her müşteri
+  alanı için Gerekli/Maskele/Sil/Hiçbiri seçer; maskeleme katmanı (TRIZ #2 Çıkarma, #24 Aracı,
+  koşulda ayırma) uygulanır; öneri isabeti ve yeniden tanınma oranı 5+ koşuda ölçülür.
+- **`ruby yenilik.rb` (önceki ödev):** Yazılım Mühendisliği için Yenilik Algoritması.
 Niyet → Problem → Çelişki → TRIZ Çözüm → Karne akışında kullanıcının seçimlerini
 bir System 1 karar modelinin (TypeSafe Jev / Gemini Decision) kalibreli
 olasılıklarıyla karşılaştırır.
@@ -14,10 +19,12 @@ olasılıklarıyla karşılaştırır.
 
 | İş | Komut |
 | --- | --- |
-| Çalıştır | `ruby yenilik.rb` |
+| KVKK vakası (canlı demo) | `ruby kvkk.rb` |
+| KVKK vakası, yalnızca model + ölçüm | `ruby kvkk.rb --otomatik` |
+| Önceki ödev | `ruby yenilik.rb` |
 | Anahtarsız demo (gerçek model değil) | `ruby yenilik.rb --demo` |
 | LLM hız ölçümü olmadan | `ruby yenilik.rb --llm-yok` |
-| Testler | `rake test` |
+| Testler | `rake test` (boşluklu Windows yollarında da çalışır) |
 | Testler (rake olmadan) | `ruby -Ilib -Itest -e 'Dir["test/*_test.rb"].each { require_relative it }'` |
 
 Ruby sürümü: `.ruby-version` → 3.4. Yalnızca standart kütüphane: `net/http`, `uri`,
@@ -38,6 +45,15 @@ lib/yenilik/tur.rb                 4 adımlı tur; model çağrısı Thread ile 
 lib/yenilik/oyun.rb                argümanlar, çok tur, karne ekranı
 lib/yenilik/ekran.rb               ANSI renk + kutu tablo, NO_COLOR desteği
 ```
+
+## KVKK vakası kuralları
+
+- Karar modeline **değer gönderilmez**; yalnızca alan adı + `Bicim.tarif` + amaç (test bunu doğrular).
+- Seçenekler ve maskeleme stratejileri `data/kvkk_*.yml` içindedir; YAML `safe_load_file(..., symbolize_names: true)` ile okunur.
+- Model "Hiçbiri" derse veya yanıt vermezse alan `:karar_yok` olur: yayımlanmaz, cevap uydurulmaz.
+- Rastgelelik yalnızca sentetik veri üretimindedir (`Random.new(tohum)`); karar olasılıkları her zaman modelden gelir.
+- Ölçüm iddiaları en az 5 koşuya dayanır; README'deki tablo `sonuclar/olcum.md`'den gelir, elle yazılmaz.
+- Kullanıcı girdisi `Integer(s, 10, exception: false)`; süre `CLOCK_MONOTONIC`; değer nesnesi `Data.define`.
 
 ## Kurallar (değiştirilemez)
 
